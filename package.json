@@ -1,0 +1,40 @@
+{
+  "name": "@local/icons",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "peerDependencies": {
+    "react": ">=18",
+    "react-native": ">=0.81"
+  },
+  "peerDependenciesMeta": {
+    "react-native": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "react-native-nano-icons": "^1.1.0",
+    "@babel/parser": "^7.29.21"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.21",
+    "@babel/plugin-transform-react-jsx": "^7.29.17",
+    "@svgr/core": "^8.1.0",
+    "@svgr/plugin-jsx": "^8.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "exports": {
+    ".": {
+      "types": "./generated/index.d.ts",
+      "browser": "./generated/web.js",
+      "react-native": "./generated/native.js",
+      "default": "./generated/web.js"
+    },
+    "./metro": "./metro.cjs"
+  },
+  "scripts": {
+    "build": "react-native-nano-icons && node build.js",
+    "test": "react-native-nano-icons --check && node test.js && node --conditions=react-native test.js && node subset.test.cjs"
+  }
+}
