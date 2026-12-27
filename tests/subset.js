@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import {withIcons} from '@local/icons/metro'
 import {fixture} from '../fixture.js'
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'icons-'))
-const output = file => path.join(root,'.local-icons',file)
+const output = file => path.join(root,'.icons',file)
 function check(code, expected) {
   fs.writeFileSync(path.join(root,'App.tsx'),code)
   const {resolver} = withIcons({projectRoot:root,resolver:{resolveRequest:()=> 'web'}})

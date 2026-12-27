@@ -39,7 +39,7 @@ try {
     assert.equal(retained,mode === 'string' ? 64 : count)
     const {resolver} = withIcons({projectRoot:at('app')})
     const entry = resolver.resolveRequest({},'@local/icons/'+mode,'ios').filePath
-    const base = 'app/.local-icons/'
+    const base = 'app/.icons/'
     const map = JSON.parse(fs.readFileSync(at(base+'assets.glyphmap.json')))
     assert.deepEqual(Object.keys(map.i).sort(),keys.sort())
     const native = buildSync({stdin:{contents:code,resolveDir:dir,loader:'tsx'},bundle:true,

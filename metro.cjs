@@ -33,7 +33,7 @@ function scan(file, icons) {
 }
 
 function compile(root, names, icons) {
-  const out = path.join(root, '.local-icons')
+  const out = path.join(root, '.icons')
   const input = path.join(out, 'assets')
   const marker = path.join(out, '.generated-by-local-icons')
   if (fs.existsSync(out) && !fs.existsSync(marker) && fs.readdirSync(out).length) {
@@ -95,7 +95,7 @@ function indexSources(root, roots) {
 exports.withIcons = (config, {sources = ['.'], watch = true} = {}) => {
   const root = path.resolve(config.projectRoot || process.cwd())
   const roots = sources.map(src=>path.resolve(root,src))
-  const entry = path.join(root,'.local-icons')
+  const entry = path.join(root,'.icons')
   const refresh = indexSources(root,roots)
   const previous = config.resolver?.resolveRequest
   function enhanceMiddleware(middleware,server) {

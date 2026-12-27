@@ -41,7 +41,7 @@ const { withIcons } = require('@local/icons/metro')
 module.exports = withIcons(getDefaultConfig(__dirname))
 ```
 
-Ignore .local-icons/ in the app. Metro scans the union of imports across APIs at startup. In development, changes update the subset automatically. Pass { sources: ['src', 'App.tsx'] } as the second argument to limit scanning. Static aliases and named re-exports work. Dynamic string references retain the entire set. Dynamic import and require are unsupported. Without the wrapper, the complete font is used. Web always uses the full source catalog with bundler tree shaking for component and reference imports.
+Ignore .icons/ in the app. Metro scans the union of imports across APIs at startup. In development, changes update the subset automatically. Pass { sources: ['src', 'App.tsx'] } as the second argument to limit scanning. Static aliases and named re-exports work. Dynamic string references retain the entire set. Dynamic import and require are unsupported. Without the wrapper, the complete font is used. Web always uses the full source catalog with bundler tree shaking for component and reference imports.
 
 ## Verification
 

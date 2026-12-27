@@ -33,7 +33,7 @@ try {
   fs.mkdirSync(dir+'/app')
   fs.writeFileSync(dir+'/app/App.tsx',"import {LucideHeartIcon} from '@local/icons/component'")
   req(dir+'/metro.cjs').withIcons({projectRoot:dir+'/app'})
-  assert.deepEqual(Object.keys(req(dir+'/app/.local-icons/assets.glyphmap.json').i),['lucide-heart'])
+  assert.deepEqual(Object.keys(req(dir+'/app/.icons/assets.glyphmap.json').i),['lucide-heart'])
   write({default:'./assets',tabler:{source:'@iconify-json/tabler',include:['logic-or']}})
   const original = readCatalog(dir).get('tabler-logic-or')
   execFileSync(process.execPath,['build.js'],{cwd:dir,stdio:'inherit'})

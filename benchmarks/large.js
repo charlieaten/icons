@@ -41,7 +41,7 @@ try {
     fs.mkdirSync(dir)
     fs.writeFileSync(dir+'/Grid.jsx',grid(mode))
     req(root+'/metro.cjs').withIcons({projectRoot:dir})
-    const sub=dir+'/.local-icons'
+    const sub=dir+'/.icons'
     assert.deepEqual(Object.keys(req(sub+'/assets.glyphmap.json').i).sort(),[...used].sort())
     console.log(mode, 'native TTF bytes', { full:fs.statSync(full+'/assets.ttf').size, subset:fs.statSync(sub+'/assets.ttf').size })
     if(app) {

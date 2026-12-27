@@ -9,8 +9,8 @@ import assert from 'node:assert/strict'
 const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'icons-')))
 const file = path.join(root,'App.tsx')
 const other = path.join(root,'Other.tsx')
-const font = path.join(root,'.local-icons/assets.ttf')
-const names = () => Object.keys(JSON.parse(fs.readFileSync(path.join(root,'.local-icons/assets.glyphmap.json'))).i).sort()
+const font = path.join(root,'.icons/assets.ttf')
+const names = () => Object.keys(JSON.parse(fs.readFileSync(path.join(root,'.icons/assets.glyphmap.json'))).i).sort()
 const watcher = new EventEmitter()
 const server = {getBundler:()=>({getBundler:()=>({getWatcher:()=>watcher})})}
 function edit(filePath,code) {
