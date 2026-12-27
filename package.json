@@ -1,6 +1,6 @@
 {
   "name": "@local/icons",
-  "version": "0.0.1",
+  "version": "0.0.3",
   "private": true,
   "type": "module",
   "peerDependencies": {
@@ -13,28 +13,109 @@
     }
   },
   "dependencies": {
+    "@babel/parser": "^7.29.21",
+    "@babel/traverse": "^7.29.20",
+    "@iconify/utils": "^3.1.8",
     "react-native-nano-icons": "^1.1.0",
-    "@babel/parser": "^7.29.21"
+    "svgpath": "^2.8.0"
   },
   "devDependencies": {
     "@babel/core": "^7.29.21",
     "@babel/plugin-transform-react-jsx": "^7.29.17",
+    "@iconify-json/lucide": "^1.2.169",
+    "@iconify-json/tabler": "^1.2.54",
+    "@resvg/resvg-js": "^2.6.2",
     "@svgr/core": "^8.1.0",
     "@svgr/plugin-jsx": "^8.1.0",
+    "@types/react": "^19.3.4",
+    "esbuild": "^0.28.2",
+    "jsdom": "^26.1.0",
+    "lucide-static": "^1.96.0",
+    "pngjs": "^7.0.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-native": "^0.89.1",
+    "typescript": "^5.9.3"
   },
   "exports": {
     ".": {
-      "types": "./generated/index.d.ts",
-      "browser": "./generated/web.js",
-      "react-native": "./generated/native.js",
-      "default": "./generated/web.js"
+      "browser": {
+        "types": "./generated/component.web.d.ts",
+        "default": "./generated/component.web.js"
+      },
+      "react-native": {
+        "types": "./generated/component.native.d.ts",
+        "default": "./generated/component.native.js"
+      },
+      "default": {
+        "types": "./generated/component.web.d.ts",
+        "default": "./generated/component.web.js"
+      }
     },
-    "./metro": "./metro.cjs"
+    "./lucide": {
+      "browser": {
+        "types": "./generated/lucide.web.d.ts",
+        "default": "./generated/lucide.web.js"
+      },
+      "react-native": {
+        "types": "./generated/lucide.native.d.ts",
+        "default": "./generated/lucide.native.js"
+      },
+      "default": {
+        "types": "./generated/lucide.web.d.ts",
+        "default": "./generated/lucide.web.js"
+      }
+    },
+    "./metro": "./metro.cjs",
+    "./reference": {
+      "browser": {
+        "types": "./generated/reference.web.d.ts",
+        "default": "./generated/reference.web.js"
+      },
+      "react-native": {
+        "types": "./generated/reference.native.d.ts",
+        "default": "./generated/reference.native.js"
+      },
+      "default": {
+        "types": "./generated/reference.web.d.ts",
+        "default": "./generated/reference.web.js"
+      }
+    },
+    "./string": {
+      "browser": {
+        "types": "./generated/string.web.d.ts",
+        "default": "./generated/string.web.js"
+      },
+      "react-native": {
+        "types": "./generated/string.native.d.ts",
+        "default": "./generated/string.native.js"
+      },
+      "default": {
+        "types": "./generated/string.web.d.ts",
+        "default": "./generated/string.web.js"
+      }
+    },
+    "./component": {
+      "browser": {
+        "types": "./generated/component.web.d.ts",
+        "default": "./generated/component.web.js"
+      },
+      "react-native": {
+        "types": "./generated/component.native.d.ts",
+        "default": "./generated/component.native.js"
+      },
+      "default": {
+        "types": "./generated/component.web.d.ts",
+        "default": "./generated/component.web.js"
+      }
+    }
   },
   "scripts": {
-    "build": "react-native-nano-icons && node build.js",
-    "test": "react-native-nano-icons --check && node test.js && node --conditions=react-native test.js && node subset.test.cjs"
+    "build": "node build.js",
+    "test": "react-native-nano-icons --check && tsc -p tests/web.json && tsc -p tests/native.json && node tests/render.js && node tests/subset.js && npm run visual && node tests/catalog.js && node tests/incremental.js",
+    "bench": "node bench.js",
+    "visual": "node tests/visual/run.js",
+    "watch": "node watch.js",
+    "bench:large": "node benchmarks/large.js"
   }
 }

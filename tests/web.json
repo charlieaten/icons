@@ -1,0 +1,1 @@
+{"compilerOptions":{"module":"esnext","moduleResolution":"bundler","strict":true,"jsx":"react-jsx","target":"es2022","noEmit":true,"skipLibCheck":true},"files":["web.tsx"]}

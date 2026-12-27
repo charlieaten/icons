@@ -1,0 +1,1 @@
+{"extends":"./web.json","compilerOptions":{"customConditions":["react-native"]},"files":["native.tsx"]}

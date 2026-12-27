@@ -1,0 +1,1 @@
+xcodebuild -workspace ios/IconLab.xcworkspace -scheme IconLab -configuration Release -destination "platform=iOS Simulator,id=${UDID:?Set UDID}" -derivedDataPath ../dd SKIP_BUNDLING=1 CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES -jobs 6 > ../xcode.log 2>&1

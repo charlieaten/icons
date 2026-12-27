@@ -1,1 +1,1 @@
-{"iconSets":[{"inputDir":"./assets","outputDir":"./generated","name":"LocalIcons","linking":"dynamic"}]}
+{"iconSets":[{"inputDir":"./generated/assets","outputDir":"./generated","linking":"dynamic"}]}

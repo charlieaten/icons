@@ -1,0 +1,146 @@
+[
+  {
+    "mode": "component",
+    "count": 1,
+    "treeShaking": false,
+    "retained": 7027,
+    "bytes": 3149480,
+    "gzip": 391377
+  },
+  {
+    "mode": "component",
+    "count": 1,
+    "treeShaking": true,
+    "retained": 1,
+    "bytes": 803,
+    "gzip": 500
+  },
+  {
+    "mode": "component",
+    "count": 8,
+    "treeShaking": false,
+    "retained": 7027,
+    "bytes": 3149685,
+    "gzip": 391420
+  },
+  {
+    "mode": "component",
+    "count": 8,
+    "treeShaking": true,
+    "retained": 8,
+    "bytes": 4035,
+    "gzip": 1042
+  },
+  {
+    "mode": "component",
+    "count": 64,
+    "treeShaking": false,
+    "retained": 7027,
+    "bytes": 3151221,
+    "gzip": 391624
+  },
+  {
+    "mode": "component",
+    "count": 64,
+    "treeShaking": true,
+    "retained": 64,
+    "bytes": 30620,
+    "gzip": 5079
+  },
+  {
+    "mode": "reference",
+    "count": 1,
+    "treeShaking": false,
+    "retained": 7027,
+    "bytes": 3149503,
+    "gzip": 391382
+  },
+  {
+    "mode": "reference",
+    "count": 1,
+    "treeShaking": true,
+    "retained": 1,
+    "bytes": 899,
+    "gzip": 551
+  },
+  {
+    "mode": "reference",
+    "count": 8,
+    "treeShaking": false,
+    "retained": 7027,
+    "bytes": 3149755,
+    "gzip": 391423
+  },
+  {
+    "mode": "reference",
+    "count": 8,
+    "treeShaking": true,
+    "retained": 8,
+    "bytes": 4180,
+    "gzip": 1095
+  },
+  {
+    "mode": "reference",
+    "count": 64,
+    "treeShaking": false,
+    "retained": 7027,
+    "bytes": 3151684,
+    "gzip": 391624
+  },
+  {
+    "mode": "reference",
+    "count": 64,
+    "treeShaking": true,
+    "retained": 64,
+    "bytes": 31164,
+    "gzip": 5137
+  },
+  {
+    "mode": "string",
+    "count": 1,
+    "treeShaking": false,
+    "retained": 7027,
+    "bytes": 3341712,
+    "gzip": 429814
+  },
+  {
+    "mode": "string",
+    "count": 1,
+    "treeShaking": true,
+    "retained": 7027,
+    "bytes": 3341712,
+    "gzip": 429820
+  },
+  {
+    "mode": "string",
+    "count": 8,
+    "treeShaking": false,
+    "retained": 7027,
+    "bytes": 3342063,
+    "gzip": 429882
+  },
+  {
+    "mode": "string",
+    "count": 8,
+    "treeShaking": true,
+    "retained": 7027,
+    "bytes": 3342063,
+    "gzip": 429887
+  },
+  {
+    "mode": "string",
+    "count": 64,
+    "treeShaking": false,
+    "retained": 7027,
+    "bytes": 3345177,
+    "gzip": 430191
+  },
+  {
+    "mode": "string",
+    "count": 64,
+    "treeShaking": true,
+    "retained": 7027,
+    "bytes": 3345177,
+    "gzip": 430196
+  }
+]

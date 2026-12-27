@@ -2,24 +2,21 @@ const fs = require('node:fs')
 const path = require('node:path')
 const { execFileSync } = require('node:child_process')
 const { parse } = require('@babel/parser')
+const native = require('./core/native.cjs')
 const pkg = require('./package.json').name
-const catalog = require('./generated/assets.glyphmap.json').i
-const icons = new Map(Object.keys(catalog).map(key => [
-  key.replace(/(^|-)(.)/g, (_, dash, c) => c.toUpperCase()), key
-]))
+const {files,changed,inside} = require('./core/changes.cjs')
+const generated = path.join(__dirname,'generated')
 
-function scan(file, used) {
-  if (fs.statSync(file).isDirectory()) {
-    for (const entry of fs.readdirSync(file, {withFileTypes:true})) {
-      if (entry.isSymbolicLink() || entry.name.startsWith('.') ||
-          /^(node_modules|android|ios|dist|build|coverage|__tests__|__mocks__)$/.test(entry.name)) continue
-      scan(path.join(file, entry.name), used)
-    }
-    return
-  }
-  if (!/\.[cm]?[jt]sx?$/.test(file) || /\.(web|test|spec|stories|d)\./.test(path.basename(file))) return
+function readIcons() {
+  const catalog = JSON.parse(fs.readFileSync(path.join(generated,'assets.glyphmap.json'))).i
+  return new Map(Object.keys(catalog).map(key => [
+    key.replace(/(^|-)(.)/g, (_, dash, c) => c.toUpperCase()), key
+  ]))
+}
+
+function scan(file, icons) {
   const code = fs.readFileSync(file, 'utf8')
-  if (!code.includes(pkg)) return
+  if (!code.includes(pkg)) return []
   const plugins = ['decorators-legacy', /\.[cm]?tsx?$/.test(file) ? 'typescript' : 'flow']
   if (!/\.[cm]?ts$/.test(file)) plugins.push('jsx')
   let ast
@@ -28,23 +25,14 @@ function scan(file, used) {
   } catch (e) {
     throw new Error(file + ': ' + e.message)
   }
-  for (const node of ast.program.body) {
-    if (node.source?.value !== pkg || node.importKind === 'type' || node.exportKind === 'type') continue
-    if (node.type === 'ExportAllDeclaration') throw Error(file + ': use named icon exports')
-    for (const spec of node.specifiers) {
-      if (spec.importKind === 'type' || spec.exportKind === 'type') continue
-      if (!['ImportSpecifier','ExportSpecifier'].includes(spec.type)) throw Error(file + ': use named icon imports')
-      const name = (spec.imported ?? spec.local).name
-      if (!icons.has(name)) throw Error(file + ': unknown icon ' + name)
-      used.add(name)
-    }
+  const names = [...require('./core/scan.cjs').scan(ast, file, icons)]
+  for (const name of names) {
+    if (!icons.has(name)) throw Error(file + ': unknown icon ' + name)
   }
+  return names
 }
 
-function subset(root, sources) {
-  const used = new Set()
-  for (const src of sources) scan(path.resolve(root, src), used)
-  const names = [...used].sort()
+function compile(root, names, icons) {
   const out = path.join(root, '.local-icons')
   const input = path.join(out, 'assets')
   const marker = path.join(out, '.generated-by-local-icons')
@@ -54,20 +42,19 @@ function subset(root, sources) {
   fs.mkdirSync(input, {recursive:true})
   if (!fs.existsSync(marker)) fs.writeFileSync(marker, '')
   const keys = new Set(names.map(name => icons.get(name)))
-  for (const key of icons.values()) {
+  for (const file of fs.readdirSync(input)) {
+    if (file.endsWith('.svg') && !keys.has(file.slice(0,-4))) fs.unlinkSync(path.join(input,file))
+  }
+  for (const key of keys) {
     const dest = path.join(input, key + '.svg')
-    if (!keys.has(key)) {
-      if (fs.existsSync(dest)) fs.unlinkSync(dest)
-      continue
-    }
-    const svg = fs.readFileSync(path.join(__dirname, 'assets', key + '.svg'))
+    const svg = fs.readFileSync(path.join(__dirname, 'generated/assets', key + '.svg'))
     if (!fs.existsSync(dest) || !svg.equals(fs.readFileSync(dest))) fs.writeFileSync(dest, svg)
   }
-  const entry = path.join(out, 'native.js')
+
   if (!names.length) {
-    fs.writeFileSync(entry, 'export {}\n')
+    native.generate(out, [])
     for (const file of ['assets.ttf','assets.glyphmap.json']) fs.rmSync(path.join(out,file), {force:true})
-    return entry
+    return out
   }
   const config = path.join(out, '.nanoicons.json')
   fs.writeFileSync(config, JSON.stringify({iconSets:[{inputDir:'./assets',outputDir:'.',linking:'dynamic'}]}))
@@ -76,15 +63,81 @@ function subset(root, sources) {
   execFileSync(process.execPath, [cli, '--path', config], {cwd:root, stdio:'inherit'})
   const map = JSON.parse(fs.readFileSync(path.join(out,'assets.glyphmap.json')))
   if (Object.keys(map.i).length !== keys.size || [...keys].some(k => !map.i[k])) throw Error('Incorrect font subset')
-  fs.writeFileSync(entry, require('./renderer.cjs')(names.map(name => [name, icons.get(name)])))
-  return entry
+  native.generate(out, names.map(name => [name, icons.get(name)]))
+  return out
 }
 
-exports.withIcons = (config, {sources = ['.']} = {}) => {
-  const entry = subset(config.projectRoot || process.cwd(), sources)
+function indexSources(root, roots) {
+  let icons, index, signature
+  function refresh(paths) {
+    const catalog = paths ? icons : readIcons()
+    const pending = paths ? new Map(index) : new Map()
+    const targets = paths ?? roots.flatMap(dir => Array.from(files(dir)))
+    for (const file of new Set(targets)) {
+      if (!fs.existsSync(file)) pending.delete(file)
+      else {
+        const names = scan(file,catalog)
+        if (names.length) pending.set(file,names)
+        else pending.delete(file)
+      }
+    }
+    const used = [...new Set([...pending.values()].flat())].sort()
+    const next = JSON.stringify(used)
+    if (!paths || next !== signature) compile(root,used,catalog)
+    index = pending
+    icons = catalog
+    signature = next
+  }
+  refresh()
+  return refresh
+}
+
+exports.withIcons = (config, {sources = ['.'], watch = true} = {}) => {
+  const root = path.resolve(config.projectRoot || process.cwd())
+  const roots = sources.map(src=>path.resolve(root,src))
+  const entry = path.join(root,'.local-icons')
+  const refresh = indexSources(root,roots)
   const previous = config.resolver?.resolveRequest
-  return {...config, resolver:{...config.resolver, resolveRequest(context, name, platform) {
-    if (name === pkg && ['ios','android'].includes(platform)) return {type:'sourceFile', filePath:entry}
-    return (previous || context.resolveRequest)(context, name, platform)
-  }}}
+  function enhanceMiddleware(middleware,server) {
+    const enhanced = config.server?.enhanceMiddleware?.(middleware,server) ?? middleware
+    if (!watch || process.env.NODE_ENV === 'production') return enhanced
+    const watcher = server.getBundler().getBundler().getWatcher()
+    const dirty = new Set()
+    function rebuild(reset=false) {
+      try {
+        refresh(reset ? undefined : dirty)
+        dirty.clear()
+      } catch (error) {
+        // Keep last working outputs and retry transient editor errors on the next save.
+        console.error('[icons]',error.message)
+      }
+    }
+    function update(delta) {
+      const edits = changed(delta).filter(file=>inside(file,roots))
+      if (!edits.length) return
+      for (const file of edits) dirty.add(file)
+      rebuild()
+    }
+    watcher.on('change',update)
+    let timer
+    const catalog = fs.watch(generated,{persistent:false},(_,name)=>{
+      if (name !== 'assets.glyphmap.json') return
+      clearTimeout(timer)
+      timer = setTimeout(()=>rebuild(true),80)
+    })
+    watcher.once('close',()=>{
+      clearTimeout(timer)
+      catalog.close()
+      watcher.off('change',update)
+    })
+    return enhanced
+  }
+  return {...config,server:{...config.server,enhanceMiddleware},
+    resolver:{...config.resolver, resolveRequest(context,name,platform) {
+      const mode = native.sources.get(name)
+      if (mode && ['ios','android'].includes(platform))
+        return {type:'sourceFile',filePath:path.join(entry,mode+'.native.js')}
+      return (previous || context.resolveRequest)(context,name,platform)
+    }}
+  }
 }

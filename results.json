@@ -1,0 +1,94 @@
+{
+  "results": [
+    {
+      "mode": "component",
+      "used": 1,
+      "svg": 1,
+      "web": 704,
+      "gzip": 454,
+      "nativeJS": 835,
+      "ttf": 1452,
+      "fullTTF": 20104
+    },
+    {
+      "mode": "component",
+      "used": 8,
+      "svg": 8,
+      "web": 3949,
+      "gzip": 990,
+      "nativeJS": 1489,
+      "ttf": 3144,
+      "fullTTF": 20104
+    },
+    {
+      "mode": "component",
+      "used": 64,
+      "svg": 64,
+      "web": 32713,
+      "gzip": 3609,
+      "nativeJS": 7354,
+      "ttf": 20104,
+      "fullTTF": 20104
+    },
+    {
+      "mode": "reference",
+      "used": 1,
+      "svg": 1,
+      "web": 802,
+      "gzip": 504,
+      "nativeJS": 845,
+      "ttf": 1452,
+      "fullTTF": 20104
+    },
+    {
+      "mode": "reference",
+      "used": 8,
+      "svg": 8,
+      "web": 4096,
+      "gzip": 1041,
+      "nativeJS": 1527,
+      "ttf": 3144,
+      "fullTTF": 20104
+    },
+    {
+      "mode": "reference",
+      "used": 64,
+      "svg": 64,
+      "web": 33259,
+      "gzip": 3660,
+      "nativeJS": 7618,
+      "ttf": 20104,
+      "fullTTF": 20104
+    },
+    {
+      "mode": "string",
+      "used": 1,
+      "svg": 64,
+      "web": 32438,
+      "gzip": 3858,
+      "nativeJS": 841,
+      "ttf": 1452,
+      "fullTTF": 20104
+    },
+    {
+      "mode": "string",
+      "used": 8,
+      "svg": 64,
+      "web": 32775,
+      "gzip": 3899,
+      "nativeJS": 1495,
+      "ttf": 3144,
+      "fullTTF": 20104
+    },
+    {
+      "mode": "string",
+      "used": 64,
+      "svg": 64,
+      "web": 35694,
+      "gzip": 4155,
+      "nativeJS": 7305,
+      "ttf": 20104,
+      "fullTTF": 20104
+    }
+  ]
+}
