@@ -1,6 +1,6 @@
 # Visual regression test
 
-Rows cover a filled heart, bookmark, stroked circle, wide silhouette, two-color artwork and a tint override. Columns are component, reference and string. Both renderers use fixed square boxes. Native font scaling is disabled for measurement.
+Rows cover a filled heart, bookmark, stroked circle, wide silhouette, two-color artwork and a tint override. Columns are component and string. Both renderers use fixed square boxes. Native font scaling is disabled for measurement.
 
 Run npm run visual to regenerate web SVG markup, rasterize it at 3× with resvg, check the exact web baseline and compare against the recorded iOS simulator screenshot. This is a raster test of server-rendered SVG, not a browser screenshot. Each 64 pt tile sums absolute RGB differences divided by its total distance from white. The acceptance limit is 6% per tile to accommodate edge antialiasing. The sensor cannot detect new native regressions without a fresh screenshot.
 

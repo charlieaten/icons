@@ -34,3 +34,8 @@ assert.ok(!subset.js.includes('shield-user'))
 for (const ok of [true,false]) {
   assert.equal(renderToStaticMarkup(subset.sample(ok)),renderToStaticMarkup(original.sample(ok)))
 }
+
+const generic = "import {Icon} from '@local/icons/string';export const sample=()=> <Icon icon='lucide-mail'/>"
+const optimized = compile(plugin.transform(generic,'generic.jsx').code)
+assert.equal(renderToStaticMarkup(optimized.sample()),renderToStaticMarkup(compile(generic).sample()))
+assert.ok(!optimized.js.includes('shield-user'))

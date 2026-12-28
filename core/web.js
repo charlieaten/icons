@@ -14,6 +14,6 @@ export function svgProps({size = 24, color = 'currentColor', className,
 
 export function renderer(registry, prop = 'icon') {
   return forwardRef(function Icon({[prop]: icon, ...props}, ref) {
-    return createElement(registry ? registry[icon] : icon, {...props,ref})
+    return createElement(registry[icon], {...props,ref})
   })
 }

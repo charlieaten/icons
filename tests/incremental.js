@@ -26,7 +26,7 @@ try {
   cfg.server.enhanceMiddleware(()=>{},server)
   assert.deepEqual(names(),['heart'])
   const stamp = fs.statSync(font).mtimeMs
-  edit(file,fixture(['heart'],'reference'))
+  edit(file,fixture(['heart'],'string'))
   edit(path.join(root,'foo.web.tsx'),fixture(['bookmark'],'component'))
   assert.equal(fs.statSync(font).mtimeMs,stamp)
   edit(other,fixture(['bookmark'],'string'))
@@ -36,7 +36,7 @@ try {
   assert.deepEqual(names(),['bookmark'])
   edit(other,null)
   assert.ok(!fs.existsSync(font))
-  edit(file,fixture(['heart'],'reference'))
+  edit(file,fixture(['heart'],'string'))
   assert.deepEqual(names(),['heart'])
   process.env.NODE_ENV='production'
   withIcons({projectRoot:root}).server.enhanceMiddleware(()=>{},server)

@@ -1,6 +1,6 @@
 {
   "name": "@local/icons",
-  "version": "0.0.5",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "peerDependencies": {
@@ -57,35 +57,7 @@
         "default": "./generated/component.web.js"
       }
     },
-    "./lucide": {
-      "browser": {
-        "types": "./generated/lucide.web.d.ts",
-        "default": "./generated/lucide.web.js"
-      },
-      "react-native": {
-        "types": "./generated/lucide.native.d.ts",
-        "default": "./generated/lucide.native.js"
-      },
-      "default": {
-        "types": "./generated/lucide.web.d.ts",
-        "default": "./generated/lucide.web.js"
-      }
-    },
     "./metro": "./metro.cjs",
-    "./reference": {
-      "browser": {
-        "types": "./generated/reference.web.d.ts",
-        "default": "./generated/reference.web.js"
-      },
-      "react-native": {
-        "types": "./generated/reference.native.d.ts",
-        "default": "./generated/reference.native.js"
-      },
-      "default": {
-        "types": "./generated/reference.web.d.ts",
-        "default": "./generated/reference.web.js"
-      }
-    },
     "./string": {
       "browser": {
         "types": "./generated/string.web.d.ts",
@@ -117,6 +89,20 @@
     "./vite": {
       "types": "./vite.d.ts",
       "default": "./vite.js"
+    },
+    "./*": {
+      "browser": {
+        "types": "./generated/set-*.web.d.ts",
+        "default": "./generated/set-*.web.js"
+      },
+      "react-native": {
+        "types": "./generated/set-*.native.d.ts",
+        "default": "./generated/set-*.native.js"
+      },
+      "default": {
+        "types": "./generated/set-*.web.d.ts",
+        "default": "./generated/set-*.web.js"
+      }
     }
   },
   "scripts": {

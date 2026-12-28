@@ -48,54 +48,6 @@
     "gzip": 5079
   },
   {
-    "mode": "reference",
-    "count": 1,
-    "treeShaking": false,
-    "retained": 7027,
-    "bytes": 3149503,
-    "gzip": 391382
-  },
-  {
-    "mode": "reference",
-    "count": 1,
-    "treeShaking": true,
-    "retained": 1,
-    "bytes": 899,
-    "gzip": 551
-  },
-  {
-    "mode": "reference",
-    "count": 8,
-    "treeShaking": false,
-    "retained": 7027,
-    "bytes": 3149755,
-    "gzip": 391423
-  },
-  {
-    "mode": "reference",
-    "count": 8,
-    "treeShaking": true,
-    "retained": 8,
-    "bytes": 4180,
-    "gzip": 1095
-  },
-  {
-    "mode": "reference",
-    "count": 64,
-    "treeShaking": false,
-    "retained": 7027,
-    "bytes": 3151684,
-    "gzip": 391624
-  },
-  {
-    "mode": "reference",
-    "count": 64,
-    "treeShaking": true,
-    "retained": 64,
-    "bytes": 31164,
-    "gzip": 5137
-  },
-  {
     "mode": "string",
     "count": 1,
     "treeShaking": false,

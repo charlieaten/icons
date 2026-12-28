@@ -1,33 +1,42 @@
-const {sources} = require('./native.cjs')
+const {sources,sets} = require('./native.cjs')
+const {describe} = require('./sets.cjs')
+const groups = new Map(Object.entries(sets).map(([ns,keys])=>{
+  const {tag,items} = describe(ns,keys)
+  return ['set-'+ns,{tag, byName:new Map(items.map(i=>[i.name,i.symbol])), byKey:new Map(items.map(i=>[i.key,i.symbol]))}]
+}))
 exports.scan = (ast, file, icons) => {
   const byKey = new Map([...icons].map(([name,key]) => [key,name]))
   const used = new Set()
   let dynamic = false
-  function fallback(prefix) {
-    if (!prefix) dynamic = true
-    else for (const [key,name] of byKey) if (key.startsWith(prefix)) used.add(name)
+  function fallback(group) {
+    if (!group) dynamic = true
+    else for (const name of group.byName.values()) used.add(name)
   }
-  function collect(value,prefix) {
+  function collect(value,group) {
     if (value?.type === 'ConditionalExpression') {
-      collect(value.consequent,prefix)
-      collect(value.alternate,prefix)
+      collect(value.consequent,group)
+      collect(value.alternate,group)
     } else if (value?.type === 'StringLiteral') {
-      if (!byKey.has(prefix + value.value)) throw Error(file + ': unknown icon ' + value.value)
-      used.add(byKey.get(prefix + value.value))
-    } else fallback(prefix)
+      const symbol = (group?.byKey ?? byKey).get(value.value)
+      if (!symbol) throw Error(file + ': unknown icon ' + value.value)
+      used.add(symbol)
+    } else fallback(group)
   }
   function named(node,mode) {
     for (const spec of node.specifiers) {
       if (spec.importKind === 'type' || spec.exportKind === 'type') continue
       if (!['ImportSpecifier','ExportSpecifier'].includes(spec.type)) throw Error(file + ': use named imports')
       const name = (spec.imported ?? spec.local).name
-      if (mode === 'lucide') {
-        if (name === 'Lucide') {
-          if (spec.type === 'ExportSpecifier') fallback('lucide-')
-        } else used.add('Lucide' + name)
+      const group = groups.get(mode)
+      if (group) {
+        if (name === group.tag) {
+          if (spec.type === 'ExportSpecifier') fallback(group)
+        } else {
+          if (!group.byName.has(name)) throw Error(file + ': unknown icon ' + name)
+          used.add(group.byName.get(name))
+        }
         continue
       }
-      if (mode === 'reference' && name === 'Icon') continue
       if (mode === 'component' && !name.endsWith('Icon')) throw Error(file + ': unknown icon ' + name)
       used.add(mode === 'component' ? name.slice(0,-4) : name)
     }
@@ -48,22 +57,22 @@ exports.scan = (ast, file, icons) => {
       const mode = sources.get(p.node.source.value)
       if (!mode || p.node.importKind === 'type') return
       if (mode !== 'string') named(p.node,mode)
-      if (mode !== 'string' && mode !== 'lucide') return
-      const prefix = mode === 'lucide' ? 'lucide-' : ''
-      const prop = prefix ? 'name' : 'icon'
+      const group = groups.get(mode)
+      if (mode !== 'string' && !group) return
+      const prop = group ? 'name' : 'icon'
       for (const spec of p.node.specifiers) {
         if (spec.importKind === 'type') continue
-        if (prefix && spec.imported?.name !== 'Lucide') continue
-        if (!prefix && spec.imported?.name !== 'Icon') throw Error(file + ': import { Icon }')
+        if (group && spec.imported?.name !== group.tag) continue
+        if (!group && spec.imported?.name !== 'Icon') throw Error(file + ': import { Icon }')
         for (const ref of p.scope.getBinding(spec.local.name).referencePaths) {
           const parent = ref.parentPath
           if (parent.isJSXClosingElement()) continue
           if (!parent.isJSXOpeningElement() || ref.key !== 'name') {
-            fallback(prefix)
+            fallback(group)
             continue
           }
           const attr = parent.node.attributes.findLast(a => a.type === 'JSXSpreadAttribute' || a.name.name === prop)
-          collect(attr?.value?.expression ?? attr?.value,prefix)
+          collect(attr?.value?.expression ?? attr?.value,group)
         }
       }
     }

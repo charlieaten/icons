@@ -1,7 +1,7 @@
 set -eu
 export NODE_ENV=production
 mkdir -p ../bigbundles
-for mode in component reference string; do
+for mode in component string; do
  for subset in full sub; do
   for tree in 0 1; do
    name=$mode-$subset-$tree

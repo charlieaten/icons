@@ -24,10 +24,10 @@ try {
   check(`import {Lucide} from '@local/icons/lucide'; const x = <Lucide name={value} />`,
     Object.keys(JSON.parse(fs.readFileSync('generated/assets.glyphmap.json')).i).filter(k=>k.startsWith('lucide-')).sort())
   check("import { BadgeCheck, Earth as World } from '@local/icons/lucide'", ['lucide-badge-check','lucide-earth'])
-  assert.match(fs.readFileSync(output('lucide.native.js'),'utf8'), /LucideEarthIcon as Earth/)
+  assert.match(fs.readFileSync(output('set-lucide.native.js'),'utf8'), /LucideEarthIcon as Earth/)
   check("export { Download } from '@local/icons/lucide'", ['lucide-download'])
   check("import {HeartIcon as Favorite} from '@local/icons'",['heart'])
-  for (const mode of ['component','reference','string']) {
+  for (const mode of ['component','string']) {
     for (const suffix of ['web','test','stories']) fs.writeFileSync(path.join(root,'Demo.'+suffix+'.tsx'),fixture(['bookmark'],mode))
     const example = fixture(['heart'],mode)
     check(example,['heart'])

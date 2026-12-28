@@ -29,7 +29,7 @@ try {
   assert.equal(catalog.length,64)
   const ordered = ['heart','bookmark',...catalog.filter(k=>!['heart','bookmark'].includes(k))]
   fs.mkdirSync(at('app'))
-  for (const mode of ['component','reference','string']) for (const count of [1,8,64]) {
+  for (const mode of ['component','string']) for (const count of [1,8,64]) {
     const keys = ordered.slice(0,count)
     const code = fixture(keys,mode)
     fs.writeFileSync(at('app/App.tsx'),code)

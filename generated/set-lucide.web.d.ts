@@ -1,8 +1,8 @@
 export {
   LucideArrowLeftIcon as ArrowLeft,
   LucideArrowRightIcon as ArrowRight,
-  LucideArrowUpDownIcon as ArrowUpDown,
   LucideArrowUpIcon as ArrowUp,
+  LucideArrowUpDownIcon as ArrowUpDown,
   LucideBadgeCheckIcon as BadgeCheck,
   LucideBeerIcon as Beer,
   LucideBellIcon as Bell,
@@ -23,8 +23,8 @@ export {
   LucideDownloadIcon as Download,
   LucideEarthIcon as Earth,
   LucideEllipsisIcon as Ellipsis,
-  LucideEyeOffIcon as EyeOff,
   LucideEyeIcon as Eye,
+  LucideEyeOffIcon as EyeOff,
   LucideFerrisWheelIcon as FerrisWheel,
   LucideFileQuestionMarkIcon as FileQuestionMark,
   LucideFlagIcon as Flag,
@@ -51,8 +51,8 @@ export {
   LucideMessageCircleIcon as MessageCircle,
   LucideMoreVerticalIcon as MoreVertical,
   LucidePenIcon as Pen,
-  LucidePencilLineIcon as PencilLine,
   LucidePencilIcon as Pencil,
+  LucidePencilLineIcon as PencilLine,
   LucidePlusIcon as Plus,
   LucideRotateCcwIcon as RotateCcw,
   LucideRotateCwIcon as RotateCw,
@@ -67,18 +67,18 @@ export {
   LucideSquarePenIcon as SquarePen,
   LucideStoreIcon as Store,
   LucideTestTubeIcon as TestTube,
-  LucideTrash2Icon as Trash2,
   LucideTrashIcon as Trash,
-  LucideUserRoundPlusIcon as UserRoundPlus,
-  LucideUserRoundIcon as UserRound,
+  LucideTrash2Icon as Trash2,
   LucideUserIcon as User,
+  LucideUserRoundIcon as UserRound,
+  LucideUserRoundPlusIcon as UserRoundPlus,
   LucideUsersIcon as Users,
   LucideUtensilsIcon as Utensils,
   LucideWandSparklesIcon as WandSparkles,
   LucideWifiOffIcon as WifiOff,
   LucideXIcon as X
-} from './component.native.js'
-import type { IconComponent, IconProps } from '../core/native.js'
-export type { IconComponent, IconProps, IconRef } from './component.native.js'
-export type LucideName = "arrow-left" | "arrow-right" | "arrow-up-down" | "arrow-up" | "badge-check" | "beer" | "bell" | "book-open" | "bookmark" | "cake-slice" | "camera" | "check" | "chef-hat" | "chevron-down" | "chevron-left" | "chevron-right" | "chevron-up" | "circle-check" | "circle-user" | "cookie" | "copy" | "download" | "earth" | "ellipsis" | "eye-off" | "eye" | "ferris-wheel" | "file-question-mark" | "flag" | "flask-conical" | "globe" | "hammer" | "hash" | "heart" | "home" | "image" | "key-round" | "languages" | "layout-dashboard" | "link" | "locate" | "lock" | "log-in" | "log-out" | "mail" | "map-pin" | "map-pinned" | "maximize-2" | "menu" | "message-circle" | "more-vertical" | "pen" | "pencil-line" | "pencil" | "plus" | "rotate-ccw" | "rotate-cw" | "scan-line" | "search" | "settings" | "share" | "shield-check" | "shield-user" | "sliders-horizontal" | "smile" | "square-pen" | "store" | "test-tube" | "trash-2" | "trash" | "user-round-plus" | "user-round" | "user" | "users" | "utensils" | "wand-sparkles" | "wifi-off" | "x"
+} from './component.web.js'
+import type { IconComponent, IconProps } from '../core/web.js'
+export type { IconComponent, IconProps, IconRef } from './component.web.js'
+export type LucideName = "arrow-left" | "arrow-right" | "arrow-up" | "arrow-up-down" | "badge-check" | "beer" | "bell" | "book-open" | "bookmark" | "cake-slice" | "camera" | "check" | "chef-hat" | "chevron-down" | "chevron-left" | "chevron-right" | "chevron-up" | "circle-check" | "circle-user" | "cookie" | "copy" | "download" | "earth" | "ellipsis" | "eye" | "eye-off" | "ferris-wheel" | "file-question-mark" | "flag" | "flask-conical" | "globe" | "hammer" | "hash" | "heart" | "home" | "image" | "key-round" | "languages" | "layout-dashboard" | "link" | "locate" | "lock" | "log-in" | "log-out" | "mail" | "map-pin" | "map-pinned" | "maximize-2" | "menu" | "message-circle" | "more-vertical" | "pen" | "pencil" | "pencil-line" | "plus" | "rotate-ccw" | "rotate-cw" | "scan-line" | "search" | "settings" | "share" | "shield-check" | "shield-user" | "sliders-horizontal" | "smile" | "square-pen" | "store" | "test-tube" | "trash" | "trash-2" | "user" | "user-round" | "user-round-plus" | "users" | "utensils" | "wand-sparkles" | "wifi-off" | "x"
 export declare const Lucide: IconComponent<IconProps & {name: LucideName}>

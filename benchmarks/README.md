@@ -1,6 +1,6 @@
 # Large collection benchmark
 
-Run npm ci --legacy-peer-deps and npm run bench:large from the icons root. The script builds a temporary package from the current core, adapters and the pinned @iconify-json/lucide release. It selects the 2,204 visible canonical icons and measures full and incremental compilation. The warm run uses precisely the same inputs. Timings depend on the machine. The subset checks require all three APIs to produce exactly the same eight keys.
+Run npm ci --legacy-peer-deps and npm run bench:large from the icons root. The script builds a temporary package from the current core, adapters and the pinned @iconify-json/lucide release. It selects the 2,204 visible canonical icons and measures full and incremental compilation. The warm run uses precisely the same inputs. Timings depend on the machine. The subset checks require both APIs to produce exactly the same eight keys.
 
 ## Web
 
@@ -34,11 +34,11 @@ A native sampler reads physical footprint every 50 ms. Each process uses the pre
 
 ## Second collection
 
-Run npm run bench:large -- tabler to repeat the esbuild and native compilation checks with all visible Tabler icons. Results go to web-tabler.json. The on-device matrix uses Lucide only. The generated Expo entries use explicit subpaths to keep all three experiments independently measurable even if the package default changes.
+Run npm run bench:large -- tabler to repeat the esbuild and native compilation checks with all visible Tabler icons. Results go to web-tabler.json. The on-device matrix uses Lucide only. The generated Expo entries use explicit subpaths to keep both APIs independently measurable even if the package default changes.
 
 ## Recorded run
 
-See results/summary.csv for all 12 release cases and results/launches.csv for per-process aggregates. Toolchain versions were Expo 59.0.7, Metro 0.88.2, React Native 0.89.1, Hermes 260318099.0.9 and Nano Icons 1.1.0, on an iPhone 18 Pro simulator running iOS 27.3. The recorder used 3 randomized passes, with all 36 bundle identity checks passing. The underlying app was a Release simulator build. No physical phone or Android performance data was collected.
+See results/summary.csv for all 8 release cases and results/launches.csv for per-process aggregates. Toolchain versions were Expo 59.0.7, Metro 0.88.2, React Native 0.89.1, Hermes 260318099.0.9 and Nano Icons 1.1.0, on an iPhone 18 Pro simulator running iOS 27.3. The recorder used 3 randomized passes, with all 24 retained bundle identity checks passing. The underlying app was a Release simulator build. No physical phone or Android performance data was collected.
 
 For Lucide, the observed cold package build took 6.79 seconds. A warm build using identical inputs took 0.38 seconds. These are single-run observations, not guaranteed build times. The full 729,984-byte TTF and subset 2,668-byte TTF were common across APIs. The timings and memory figures measure the full app. Some long callback delays affected the p95. Treat small differences with caution.
 

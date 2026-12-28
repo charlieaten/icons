@@ -30,13 +30,13 @@ function native(mode) {
   return mod.exports
 }
 assert.equal((await import('@local/icons')).HeartIcon,(await import('@local/icons/component')).HeartIcon)
-for (const mode of ['component','string','reference','lucide']) {
+for (const mode of ['component','string','lucide']) {
   for (const web of [true,false]) {
     const api = web ? await import('@local/icons/'+mode) : native(mode)
     const ref = createRef()
     const props = {size:18,color:'red',testID:'like',
       accessibilityLabel:'Favorite'}
-    const selector = mode==='lucide' ? {name:'cake-slice'} : mode==='component' ? {} : {icon:mode==='string'?'heart':api.Heart}
+    const selector = mode==='lucide' ? {name:'cake-slice'} : mode==='component' ? {} : {icon:'heart'}
     const icon = extra => createElement(api.Lucide ?? api.HeartIcon ?? api.Icon,{...selector,...extra})
     flushSync(()=>root.render(icon({...props,ref,className:'accent',style:{opacity:0.5},accessible:false,allowFontScaling:false})))
     assert.equal(ref.current,el.firstChild)

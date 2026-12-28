@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process'
 import path from 'node:path'
 import native from './core/native.cjs'
 import { createHash } from 'node:crypto'
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
+import { readdirSync, unlinkSync, readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
 const cacheDir = '.icon-cache'
 mkdirSync(cacheDir,{recursive:true})
 const hash = data => createHash('sha256').update(data).digest('hex')
@@ -26,7 +26,8 @@ function tint({types:t}) {
       t.memberExpression(t.identifier('input'),t.identifier('color')), value))
   }}}
 }
-const catalog = stageCatalog(process.cwd())
+const collections = Object.create(null)
+const catalog = stageCatalog(process.cwd(),collections)
 const req = createRequire(import.meta.url)
 const nano = req.resolve('react-native-nano-icons/package.json')
 function compileFont() {
@@ -69,20 +70,29 @@ for (const key of Object.keys(map.i)) {
   entries.push([name,key])
 }
 write('generated/shapes.js',shapes)
-native.generate('generated',entries)
-const lucide = entries.filter(([,key])=>key.startsWith('lucide-'))
-const registry = lucide.map(([name,key])=>JSON.stringify(key.slice(7))+': shapes.'+name)
-write('generated/lucide.web.js',native.lucideExports(entries,'web') + `import * as shapes from './shapes.js'
+const {describe,named} = req('./core/sets.cjs')
+write('generated/collections.json',JSON.stringify(collections,null,2)+'\n')
+native.generate('generated',entries,collections)
+for (const [ns,keys] of Object.entries(collections)) {
+  const {tag,items} = describe(ns,keys)
+  const base = 'generated/set-'+ns
+  const registry = items.map(({key,symbol})=>JSON.stringify(key)+': shapes.'+symbol)
+  write(base+'.web.js',named(items,'web') + `import * as shapes from './shapes.js'
 import { renderer } from '../core/web.js'
-export const Lucide = /*#__PURE__*/ renderer({${registry.join(', ')}}, 'name')
+export const ${tag} = /*#__PURE__*/ renderer({${registry.join(', ')}}, 'name')
 `)
-for (const env of ['native','web']) {
-  write('generated/lucide.'+env+'.d.ts',native.lucideExports(entries,env) +
-    `import type { IconComponent, IconProps } from '../core/${env}.js'
+  for (const env of ['native','web']) {
+    write(base+'.'+env+'.d.ts',named(items,env) +
+      `import type { IconComponent, IconProps } from '../core/${env}.js'
 export type { IconComponent, IconProps, IconRef } from './component.${env}.js'
-export type LucideName = ${lucide.map(([,key])=>JSON.stringify(key.slice(7))).join(' | ') || 'never'}
-export declare const Lucide: IconComponent<IconProps & {name: LucideName}>
+export type ${tag}Name = ${keys.map(k=>JSON.stringify(k)).join(' | ') || 'never'}
+export declare const ${tag}: IconComponent<IconProps & {name: ${tag}Name}>
 `)
+  }
+}
+for (const file of readdirSync('generated')) {
+  const ns = /^set-(.+)\.(web|native)\.(d\.ts|js)$/.exec(file)?.[1]
+  if (ns && !Object.hasOwn(collections,ns)) unlinkSync(path.join('generated',file))
 }
 for (const mode of native.modes) {
   const api = await import('./experiments/'+mode+'.cjs')

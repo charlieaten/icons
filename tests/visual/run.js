@@ -11,7 +11,7 @@ const root = fs.mkdtempSync(path.resolve('.visual-'))
 const test = path.resolve('tests/visual')
 const cases = JSON.parse(fs.readFileSync(test+'/cases.json'))
 const size = 3
-const grid = new PNG({width:192*size,height:64*cases.length*size})
+const grid = new PNG({width:128*size,height:64*cases.length*size})
 grid.data.fill(255)
 try {
   for (const file of ['package.json','.nanoicons.json','icons.config.json','core','experiments','build.js','assets'])
@@ -27,7 +27,7 @@ try {
     fs.copyFileSync(test+'/cases.json',dest+'/cases.json')
     fs.copyFileSync(test+'/App.jsx',path.resolve(dest,'../visual.jsx'))
   }
-  const modes = ['component','reference','string']
+  const modes = ['component','string']
   for (const [col,mode] of modes.entries()) {
     const api = await import(src+mode+'.web.js')
     for (const [row,[name,width,color]] of cases.entries()) {
@@ -40,9 +40,18 @@ try {
     }
   }
 } finally { fs.rmSync(root,{recursive:true,force:true}) }
+// Historical screenshots contain a middle column. Compare only the outer two.
+function readBaseline(file) {
+  const image = PNG.sync.read(fs.readFileSync(file))
+  if (image.width === grid.width) return image
+  assert.equal(image.width,192*size)
+  const pair = new PNG({width:grid.width,height:grid.height})
+  for (const col of [0,1]) PNG.bitblt(image,pair,col*128*size,0,64*size,grid.height,col*64*size,0)
+  return pair
+}
 const baseline = test+'/web.png'
 if (process.argv.includes('--update')) fs.writeFileSync(baseline,PNG.sync.write(grid))
-assert.ok(grid.data.equals(PNG.sync.read(fs.readFileSync(baseline)).data),'web grid changed')
+assert.ok(grid.data.equals(readBaseline(baseline).data),'web grid changed')
 
 const ios = test+'/ios.png'
 if (process.env.IOS_SCREENSHOT) {
@@ -51,12 +60,12 @@ if (process.env.IOS_SCREENSHOT) {
   PNG.bitblt(full,crop,16*size,120*size,crop.width,crop.height,0,0)
   if (process.argv.includes('--update')) fs.writeFileSync(ios,PNG.sync.write(crop))
   compare(crop)
-} else compare(PNG.sync.read(fs.readFileSync(ios)))
+} else compare(readBaseline(ios))
 
 function compare(actual) {
   const cell = 64*size
   const errors = []
-  for (const [r,[name]] of cases.entries()) for(let c=0;c<3;c++){
+  for (const [r,[name]] of cases.entries()) for(let c=0;c<2;c++){
     let difference=0, ink=0
     for(let y=r*cell;y<(r+1)*cell;y++) for(let x=c*cell;x<(c+1)*cell;x++){
       const start=4*(y*grid.width+x)

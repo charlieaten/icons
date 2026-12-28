@@ -17,7 +17,7 @@ function grid(mode) {
   const imports=fixture(used,mode).split('\n')[0]
   const tags=used.map((key,i)=>{
     const name=pascal(key)
-    const tag=mode==='component'? name+'Icon': mode==='reference'? 'Icon icon={'+name+'}':'Icon icon="'+key+'"'
+    const tag=mode==='component'? name+'Icon': 'Icon icon="'+key+'"'
     return 'case '+i+':return <'+tag+' key={i} size={16} color="#045e59"/>;'
   })
   return imports+'\nexport default function Grid({count}) {return Array.from({length:count},(_,i)=>{switch(i%8){'+tags.join('')+'}})}'
@@ -36,7 +36,7 @@ try {
   const catalog=Object.keys(req(full+'/assets.glyphmap.json').i)
   assert.ok(catalog.length>2000)
   const ordered=used.concat(catalog.filter(k=>!used.includes(k)))
-  for(const mode of ['component','reference','string']) {
+  for(const mode of ['component','string']) {
     const dir=root+'/'+mode
     fs.mkdirSync(dir)
     fs.writeFileSync(dir+'/Grid.jsx',grid(mode))

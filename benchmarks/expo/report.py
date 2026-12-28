@@ -1,7 +1,7 @@
 from pathlib import Path
 import csv,json
 rows=list(csv.DictReader(open('../summary.csv')))
-assert len(rows)==12 and all(r['launches']=='3' for r in rows)
+assert len(rows)==8 and all(r['launches']=='3' for r in rows)
 for r in rows:
  for k in r:
   if k not in ('api','font'):r[k]=float(r[k])

@@ -34,6 +34,6 @@ for bundle in sorted(Path('../bigbundles').glob('*/*.jsbundle')):
   runs.append(dict(**condition,run=f.stem[-1],commit_ms=summary(c),layout_ms=summary(l),baseline_MiB=round(baseline,2),peak_MiB=round(peak,2),increase_MiB=round(peak-baseline,2)))
  size=ttf.stat().st_size
  rows.append(dict(**condition,launches=len(files),hermes_bytes=len(b),font_bytes=size,total_bytes=len(b)+size,commit_ms=summary(commits),layout_ms=summary(layouts),layout_p95_ms=p95(layouts),baseline_MiB=summary(bases),peak_MiB=summary(peaks),increase_MiB=summary(deltas)))
-assert len(rows)==12 and all(row['launches']==3 for row in rows), 'Expected 36 completed launches'
+assert len(rows)==8 and all(row['launches']==3 for row in rows), 'Expected 24 completed launches'
 save('summary',rows)
 save('launches',runs)
