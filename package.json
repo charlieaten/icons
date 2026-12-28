@@ -1,6 +1,6 @@
 {
   "name": "@local/icons",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "private": true,
   "type": "module",
   "peerDependencies": {
@@ -18,13 +18,15 @@
   },
   "dependencies": {
     "@babel/parser": "^7.29.21",
-    "@babel/traverse": "^7.29.20"
+    "@babel/traverse": "^7.29.20",
+    "magic-string": "^0.30.21"
   },
   "devDependencies": {
     "@babel/core": "^7.29.21",
     "@babel/plugin-transform-react-jsx": "^7.29.17",
     "@iconify-json/lucide": "^1.2.169",
     "@iconify-json/tabler": "^1.2.54",
+    "@iconify/utils": "^3.1.8",
     "@resvg/resvg-js": "^2.6.2",
     "@svgr/core": "^8.1.0",
     "@svgr/plugin-jsx": "^8.1.0",
@@ -36,10 +38,9 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-native": "^0.89.1",
-    "typescript": "^5.9.3",
-    "@iconify/utils": "^3.1.8",
+    "react-native-nano-icons": "^1.1.0",
     "svgpath": "^2.8.0",
-    "react-native-nano-icons": "^1.1.0"
+    "typescript": "^5.9.3"
   },
   "exports": {
     ".": {
@@ -112,10 +113,14 @@
         "types": "./generated/component.web.d.ts",
         "default": "./generated/component.web.js"
       }
+    },
+    "./vite": {
+      "types": "./vite.d.ts",
+      "default": "./vite.js"
     }
   },
   "scripts": {
-    "test": "react-native-nano-icons --check && tsc -p tests/web.json && tsc -p tests/native.json && node tests/render.js && node tests/subset.js && npm run visual && node tests/catalog.js && node tests/incremental.js",
+    "test": "react-native-nano-icons --check && tsc -p tests/web.json && tsc -p tests/native.json && node tests/render.js && node tests/vite.js && node tests/subset.js && npm run visual && node tests/catalog.js && node tests/incremental.js",
     "bench": "node bench.js",
     "visual": "node tests/visual/run.js",
     "watch": "node watch.js",
@@ -133,6 +138,8 @@
     "experiments/*.cjs",
     "generated",
     "metro.cjs",
-    "LUCIDE-LICENSE.txt"
+    "LUCIDE-LICENSE.txt",
+    "vite.js",
+    "vite.d.ts"
   ]
 }

@@ -21,5 +21,4 @@ import { Lucide } from '@local/icons/lucide'
 ;<Lucide name="cake-slice" style={{opacity:0.5}}/>
 // @ts-expect-error accessibility is inferred from the label
 ;<Lucide name="cake-slice" accessible/>
-// @ts-expect-error font scaling follows the native renderer
 ;<Lucide name="cake-slice" allowFontScaling={false}/>

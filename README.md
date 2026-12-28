@@ -33,7 +33,7 @@ import { Icon, Heart } from '@local/icons/reference'
 <Icon icon={Heart} size={24} color="red" />
 ```
 
-Each entry exports IconProps, IconComponent and IconRef types. All support size (default 24), color, accessibilityLabel, testID and forwarded refs. Native accepts ColorValue, forwards a native view ref and uses Nano Icons’ default font scaling. Put native layout and transforms on a wrapping View. Web accepts string colors and className, targets the SVG element, maps testID to data-testid and hides unlabeled icons by default. Set accessibilityLabel for meaningful standalone icons. For an icon button, label the button and leave the glyph decorative. Native TypeScript consumers should include react-native in customConditions with bundler resolution.
+Each entry exports IconProps, IconComponent and IconRef types. All support size (default 24), color, accessibilityLabel, testID and forwarded refs. Native accepts ColorValue, forwards a native view ref and defaults to fixed icon sizing. Pass allowFontScaling={true} to follow system text scaling. Put native layout and transforms on a wrapping View. Web accepts string colors and className, targets the SVG element, maps testID to data-testid and hides unlabeled icons by default. Set accessibilityLabel for meaningful standalone icons. For an icon button, label the button and leave the glyph decorative. Native TypeScript consumers should include react-native in customConditions with bundler resolution.
 
 ## Development
 
@@ -99,3 +99,22 @@ import { Lucide } from "@local/icons/lucide"
 ```
 
 Metro subsets literal names and literal conditional branches. Unresolved names retain the configured Lucide collection. Web uses an inline SVG registry for this API, so prefer individual exports when web tree shaking matters.
+
+## Optional Vite subsetting
+
+Add the plugin in the web app's Vite config for both client and SSR builds.
+
+```ts
+import { icons } from '@local/icons/vite'
+import { defineConfig } from 'vite'
+
+export default defineConfig({ plugins: [icons()] })
+```
+
+For JSX imports of Lucide from @local/icons/lucide, the plugin rewrites literal names
+and conditional expressions with literal branches to tree-shakeable SVG references.
+Aliases work. For data-driven menus, store the icon element in each item, for example
+`{ icon: <Lucide name="mail" size={18} /> }`. Render it with `{item.icon}`.
+Unresolved names, spread props and untransformed calls use the full registry.
+One such call can keep all configured shapes in a bundle. Without the plugin
+the same API works through the full registry.

@@ -3,6 +3,7 @@ import type { ColorValue, View } from 'react-native'
 export type IconRef = ComponentRef<typeof View>
 export type IconProps = {
   size?: number
+  allowFontScaling?: boolean
   color?: ColorValue
   accessibilityLabel?: string
   testID?: string

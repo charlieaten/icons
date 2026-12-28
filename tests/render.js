@@ -51,10 +51,13 @@ for (const mode of ['component','string','reference','lucide']) {
       assert.doesNotMatch(renderToStaticMarkup(icon({accessible:true})),/aria-label|role="img"/)
     } else {
       const name = mode==='lucide' ? 'lucide-cake-slice' : 'heart'
-      assert.deepEqual(received,{frame:'square',name,accessible:true,...props})
+      assert.deepEqual(received,{frame:'square',name,allowFontScaling:false,accessible:true,...props})
       flushSync(()=>root.render(icon({accessible:true})))
       assert.equal(received.accessible,false)
       assert.equal(received.size,24)
+      assert.equal(received.allowFontScaling,false)
+      flushSync(()=>root.render(icon({allowFontScaling:true})))
+      assert.equal(received.allowFontScaling,true)
     }
     flushSync(()=>root.render(null))
     assert.equal(ref.current,null)
