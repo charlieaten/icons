@@ -30,26 +30,32 @@ function native(mode) {
   return mod.exports
 }
 assert.equal((await import('@local/icons')).HeartIcon,(await import('@local/icons/component')).HeartIcon)
-for (const mode of ['component','string','reference']) {
+for (const mode of ['component','string','reference','lucide']) {
   for (const web of [true,false]) {
     const api = web ? await import('@local/icons/'+mode) : native(mode)
     const ref = createRef()
-    const props = {size:18,color:'red',style:{opacity:0.5},testID:'like',
-      accessibilityLabel:'Favorite',accessible:true,allowFontScaling:false}
-    const selector = mode==='component' ? {} : {icon:mode==='string'?'heart':api.Heart}
-    const icon = extra => createElement(api.HeartIcon ?? api.Icon,{...selector,...extra})
-    flushSync(()=>root.render(icon({...props,ref,...(web?{className:'accent'}:{})})))
+    const props = {size:18,color:'red',testID:'like',
+      accessibilityLabel:'Favorite'}
+    const selector = mode==='lucide' ? {name:'cake-slice'} : mode==='component' ? {} : {icon:mode==='string'?'heart':api.Heart}
+    const icon = extra => createElement(api.Lucide ?? api.HeartIcon ?? api.Icon,{...selector,...extra})
+    flushSync(()=>root.render(icon({...props,ref,className:'accent',style:{opacity:0.5},accessible:false,allowFontScaling:false})))
     assert.equal(ref.current,el.firstChild)
     if (web) {
       const svg = el.querySelector('svg')
       assert.ok(svg.querySelector('path'))
-      assert.equal(svg.style.opacity,'0.5')
+      assert.equal(svg.hasAttribute('style'),false)
       for (const [key,value] of Object.entries({width:'18',height:'18',color:'red',class:'accent',
         role:'img','aria-label':'Favorite','data-testid':'like'})) assert.equal(svg.getAttribute(key),value)
       assert.doesNotMatch(svg.outerHTML,/allowfontscaling|accessibilitylabel/i)
       assert.match(renderToStaticMarkup(icon({})),/aria-hidden="true"/)
-      assert.doesNotMatch(renderToStaticMarkup(icon({...props,accessible:false})),/aria-label/)
-    } else assert.deepEqual(received,{frame:'square',name:'heart',...props})
+      assert.doesNotMatch(renderToStaticMarkup(icon({accessible:true})),/aria-label|role="img"/)
+    } else {
+      const name = mode==='lucide' ? 'lucide-cake-slice' : 'heart'
+      assert.deepEqual(received,{frame:'square',name,accessible:true,...props})
+      flushSync(()=>root.render(icon({accessible:true})))
+      assert.equal(received.accessible,false)
+      assert.equal(received.size,24)
+    }
     flushSync(()=>root.render(null))
     assert.equal(ref.current,null)
   }

@@ -33,7 +33,7 @@ import { Icon, Heart } from '@local/icons/reference'
 <Icon icon={Heart} size={24} color="red" />
 ```
 
-Each entry exports IconProps, IconComponent and IconRef types. All support size (default 24), color, style, accessible, accessibilityLabel, testID and forwarded refs. Native uses ViewStyle, ColorValue and a native view ref. allowFontScaling controls native accessibility scaling. Web accepts CSS styles and className, targets the SVG element, maps testID to data-testid and hides unlabeled icons by default. Set accessibilityLabel for meaningful standalone icons. For an icon button, label the button and leave the glyph decorative. Native TypeScript consumers should include react-native in customConditions with bundler resolution.
+Each entry exports IconProps, IconComponent and IconRef types. All support size (default 24), color, accessibilityLabel, testID and forwarded refs. Native accepts ColorValue, forwards a native view ref and uses Nano Icons’ default font scaling. Put native layout and transforms on a wrapping View. Web accepts string colors and className, targets the SVG element, maps testID to data-testid and hides unlabeled icons by default. Set accessibilityLabel for meaningful standalone icons. For an icon button, label the button and leave the glyph decorative. Native TypeScript consumers should include react-native in customConditions with bundler resolution.
 
 ## Development
 

@@ -8,7 +8,7 @@ function App() {
   return <View style={{flex:1,backgroundColor:'white',paddingTop:120,paddingLeft:16}}>
     {cases.map(([name,size,color],i)=>{
       const Shape = component[name+'Icon']
-      const props = {size,color,allowFontScaling:false}
+      const props = {size,color}
       return <View key={i} style={{flexDirection:'row',alignItems:'center'}}>
         {[<Shape {...props}/>,<reference.Icon icon={reference[name]} {...props}/>,
           <named.Icon icon={name.toLowerCase()} {...props}/>].map((icon,j)=>
