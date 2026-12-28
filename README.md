@@ -1,5 +1,13 @@
 # @local/icons
 
+Install directly from the private main branch with GitHub read access over HTTPS.
+
+```sh
+pnpm add "@local/icons@git+https://github.com/charlieaten/icons.git#main"
+```
+
+The repository includes ready-to-use JavaScript, declarations, SVG sources and fonts. Consumers do not run a package build. Commit the app lockfile to pin the resolved revision. Native apps also install react-native-nano-icons and configure Metro as shown below. Only maintainers changing the catalog need to run npm run generate and commit the generated files.
+
 Import named components for a Nano Icons font on iOS and Android and inline SVGs on web.
 
 ```tsx
@@ -29,7 +37,7 @@ Each entry exports IconProps, IconComponent and IconRef types. All support size 
 
 ## Development
 
-Run npm ci --legacy-peer-deps, npm run build, npm test and npm run bench. Add kebab-case SVG files to assets/. The compiler generates one set of SVG shapes, one native glyph module, three adapters and conditional declarations. core/ owns common behavior. experiments/ contains only API-specific exports. Tests cover types, DOM rendering, SSR, mocked native prop and ref forwarding and real font compilation. The small esbuild benchmark compares all three on one catalog and excludes React and Nano Icons. It does not measure device rendering.
+Run npm ci --legacy-peer-deps, npm run generate, npm test and npm run bench. Add kebab-case SVG files to assets/. The compiler generates one set of SVG shapes, one native glyph module, three adapters and conditional declarations. core/ owns common behavior. experiments/ contains only API-specific exports. Tests cover types, DOM rendering, SSR, mocked native prop and ref forwarding and real font compilation. The small esbuild benchmark compares all three on one catalog and excludes React and Nano Icons. It does not measure device rendering.
 
 ## Metro
 
@@ -49,7 +57,7 @@ Run npm run visual for SVG and recorded iOS regression checks. See [visual fixtu
 
 ## Collections
 
-Set collections in icons.config.json at the package root, install the named data packages there, then run npm run build. The checked-in configuration keeps the two local icons. This example adds two Lucide icons alongside local artwork.
+Set collections in icons.config.json at the package root, install the named data packages there, then run npm run generate. The checked-in configuration keeps the two local icons. This example adds two Lucide icons alongside local artwork.
 
 ```json
 {
@@ -72,19 +80,7 @@ Run npm run watch in the icons package while editing SVGs or icons.config.json. 
 
 Verified in an Expo 59 debug app with Metro 0.88.2 and an iOS 27.3 simulator. Adding and removing a second import updated the running grid. Replacing the first SVG and restoring it also updated the glyph without a Metro restart.
 
-## Tastebuds integration
-
-The tastebuds branch adds the Lucide names used by the app in icons.config.json.
-After changing the collection, run these commands from the icons checkout.
-
-```sh
-npm run build
-node pack-tastebuds.cjs ../tastebuds-icons/packages/icons
-cd ../tastebuds-icons
-pnpm install --force
-```
-
-Commit the refreshed archive and lockfile together. The app uses its own patched Nano Icons dependency. The registry in apps/tastebuds/src/components/lucide.tsx determines the native subset. Test with tastebuds://settings and tastebuds://login.
+## Lucide
 
 Import Lucide components by their short names on native and web.
 

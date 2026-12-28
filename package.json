@@ -5,19 +5,20 @@
   "type": "module",
   "peerDependencies": {
     "react": ">=18",
-    "react-native": ">=0.81"
+    "react-native": ">=0.81",
+    "react-native-nano-icons": "^1.1.0"
   },
   "peerDependenciesMeta": {
     "react-native": {
+      "optional": true
+    },
+    "react-native-nano-icons": {
       "optional": true
     }
   },
   "dependencies": {
     "@babel/parser": "^7.29.21",
-    "@babel/traverse": "^7.29.20",
-    "@iconify/utils": "^3.1.8",
-    "react-native-nano-icons": "^1.1.0",
-    "svgpath": "^2.8.0"
+    "@babel/traverse": "^7.29.20"
   },
   "devDependencies": {
     "@babel/core": "^7.29.21",
@@ -35,7 +36,10 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-native": "^0.89.1",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "@iconify/utils": "^3.1.8",
+    "svgpath": "^2.8.0",
+    "react-native-nano-icons": "^1.1.0"
   },
   "exports": {
     ".": {
@@ -111,11 +115,24 @@
     }
   },
   "scripts": {
-    "build": "node build.js",
     "test": "react-native-nano-icons --check && tsc -p tests/web.json && tsc -p tests/native.json && node tests/render.js && node tests/subset.js && npm run visual && node tests/catalog.js && node tests/incremental.js",
     "bench": "node bench.js",
     "visual": "node tests/visual/run.js",
     "watch": "node watch.js",
-    "bench:large": "node benchmarks/large.js"
-  }
+    "bench:large": "node benchmarks/large.js",
+    "generate": "node build.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/charlieaten/icons.git"
+  },
+  "files": [
+    "core/*.cjs",
+    "core/*.d.ts",
+    "core/web.js",
+    "experiments/*.cjs",
+    "generated",
+    "metro.cjs",
+    "LUCIDE-LICENSE.txt"
+  ]
 }
